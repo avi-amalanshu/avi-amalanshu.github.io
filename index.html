@@ -259,26 +259,23 @@
 <section id="about">
   <h1>About Me</h1>
   <p>
-    In my free time, I’m an MS student at the <a href="https://ml.cmu.edu">MLD</a> at <a href="https://cs.cmu.edu">SCS</a>,
-    <a href="https://cmu.edu">CMU</a>. I'm a part of Prof. <a href="https://www.cs.cmu.edu/~pradeepr/">Pradeep Ravikumar</a>'s group. These days, I mostly
-    work on <b>representation learning</b>. My overarching agenda is to discover learning paradigms that are
+    In my free time, I'm a MS student at the <a href="https://ml.cmu.edu">MLD</a> at <a href="https://cs.cmu.edu">SCS</a>,
+    <a href="https://cmu.edu">CMU</a>. I'm a part of Prof. <a href="https://www.cs.cmu.edu/~pradeepr/">Pradeep Ravikumar</a>'s group. 
+    These days, I mostly work on <b>representation learning</b>. My overarching agenda is to discover learning paradigms that are
     <b>democratic &amp; usable</b> in some sense.</p>
 
     <img src="assets/images/decoration/image.png" class="me" alt=""/>
 
     <p>
-      My efforts lately are towards modeling probability distributions and associated operators/functionals with 
-      only neural networks (no scaffolding to enable likelihood computation). Our goal is to use such
-      methods in deep preemptive exploration/decision making, and inference from tabular data. I get to study a broad
-      variety of exciting ideas in ML, e.g. variational and simulation-based inference, flow matching,
-      semi/nonparametric inference, experimental design. 
+      The guiding itch under my skin is caused by the observation that, whatever your opinion of emergent abilities in large models,
+      training a human to do the same thing is much cheaper, and the inference is more reliable. (Before you say something about 
+      Navier-Stokes or ETH, try doing that with a single agent).
     </p>
-
   
     <p>
-      I also have some background in federated learning and robotics. Much of this 
-      was acquired during my undergraduate studies at <a href="https://iitkgp.ac.in">IIT Kharagpur</a>. 
-      In 2025, I got my B.Tech in ECE and M.Tech in <a href="https://erp.iitkgp.ac.in/ERPWebServices/curricula/CurriculaSubjectsList.jsp?stuType=UG&splCode=EC9&curr_type=NEW">Vision & Intelligent Systems</a>
+      Earlier, I used to work on representation learning as it pertained to federated learning and robotics.
+      I was an undergrad at <a href="https://iitkgp.ac.in">IIT Kharagpur</a>. In 2025, I got my B.Tech in 
+      ECE and M.Tech in <a href="https://erp.iitkgp.ac.in/ERPWebServices/curricula/CurriculaSubjectsList.jsp?stuType=UG&splCode=EC9&curr_type=NEW">Vision & Intelligent Systems</a>
       (from the <a href="https://ecdept.iitkgp.ac.in">E&ECE department</a>), and a minor in CS (from the
       <a href="https://cse.iitkgp.ac.in/">CS&E department</a>). I worked with 
       Prof. <a href="https://www.iitkgp.ac.in/department/MI/faculty/mi-dc">Debashish Chakravarty</a>'s undergrad robotics group, 
@@ -321,6 +318,44 @@
   <h1>Work</h1>
   <img src="assets/images/decoration/workplaceholder.png" alt="workheader"/>
   <p>
+      I'm excited by the synergy between <b>compositional generalization</b> and <b>decision-theoretic inference</b>. I posit
+      we've already seen the principle works: framing large models' posttraining as deciding upon a next token en route to a 
+      planning objective, and composing said plans from abstract chains of thought.
+  </p>
+  <p>
+      I think we should target compositional structure, e.g. by explicitly modeling experimental design/instrumental variables,
+      <a href="https://arxiv.org/pdf/2301.04709">interventionals between causal abstractions</a>, etc. But, probability evaluation
+      for the usual Empirical Bayes is expensive to calibrate (and outright intractable in continuous spaces) for neural networks'
+      output distributions. I'm studying <b>nonparametric and semiparametric inference</b> tools, especially polynomial approximation
+      and automated debiasing, around this. I am especially interested in Neyman orthogonality-like conditions for <b>variational inference</b>.
+      I am also intrigued by <b>normalizing flows</b>, moreso <b>flow maps</b>, as expressive representations that allow exact
+      likelihood computation. It remains to extend to tractable likelihood control.
+  </p>
+  <p>
+    On the decision-theoretic side, a recent interest is <b>decision-centric exploration</b>. What I described above could be
+    considered an analog of exploitation, but spending computational time on exploration allows us to extract 'more' out of a given 
+    datapoint and model size. Unsupervised and heuristic acquisition, e.g. intrinsic motivation/empowerment
+    at train time and looped computation at test time, has already been promising. I think a principled formalization of 'extracting more'
+     naturally considers the downstream exploitation. I am currently interested in consequences for <b>simulation-based inference</b> (which naturally
+    leads to popular definitions of <b>world modelling</b>), and <b>LLM evaluation and finetuning</b>.
+  </p>
+  <p class="smol">
+    <a href="#about">back (about)</a> &#183;
+    <a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">google scholar</a> &#183;
+    <a href="#play">forth (play)</a>
+  </p>
+</section>
+<section id="work2">
+  <h2>Recent papers</h2>
+  <p>
+    <ul>
+      <li>[Submitted] <i>Estimating Implicit Expected Log Density Ratios</i> -- Avi Amalanshu, Chandler Squires, Yizhou Lu, Pradeep Ravikumar -- <a href="https://arxiv.org/pdf/2610.38151">preprint</a>, <a href="https://github.com/csquires/dpe-submission">code</a></li>
+      <li>[Submitted] <i>Deep Preemptive Exploration</i> -- Chandler Squires, Avi Amalanshu, Tsai-Ching Lu, Pradeep Ravikumar -- coming soon</li>
+      <li>[Submitted] <i>OperationsSuite: A Decision-Centric Simulator Suite</i> -- Chandler Squires, Avi Amalanshu, Allan Pais, Qizhe Gao, Leo Li, Pradeep Ravikumar -- coming soon</li>
+    </ul>
+  </p>
+  <h2>Old papers</h2>
+  <p>
    Interested in my earlier
     work (mostly on MLSys and robot perception)? Consult my
     <a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">Google Scholar profile</a>.
@@ -334,12 +369,6 @@
     mean C++ or Haskell codebase too. I have recently adopted AI-assisted programming, and consider myself to be 
     proficient at that too. I wager >75% of my commits since February 2026 have used some AI.
   </p>
-<!--  <p>-->
-<!--    Here is a list of papers with links to jump to their dedicated pages:-->
-<!--    <li>-->
-<!--      <ul> Cock </ul>-->
-<!--    </li>-->
-<!--  </p>-->
   <p class="smol">
     <a href="#about">back (about)</a> &#183;
     <a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">google scholar</a> &#183;
