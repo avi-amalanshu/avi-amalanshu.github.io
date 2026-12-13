@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script src="https://flackr.github.io/scroll-timeline/dist/scroll-timeline.js"></script>
   <title>Avi Amalanshu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,11 +87,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      animation: headerImgFade 0.1ms linear forwards;
-
       overflow-x: clip;
-      animation-timeline: view();
-      animation-range: exit;
     }
 
     @keyframes fadeOut {
@@ -105,9 +100,6 @@
       overflow-x: clip;
       padding-block: 7rem;
       margin-block-end: 3rem;
-      animation: fadeOut 0.1ms linear forwards;
-      animation-timeline: view();
-      animation-range: exit;
     }
 
     .header-content > h1 {
@@ -170,12 +162,29 @@
       height: auto;
       margin-left: auto;
       margin-right: auto;
-      scale: 0.8;
-      opacity: 0;
+    }
 
-      animation: fadeIn 0.1ms ease forwards;
-      animation-timeline: view();
-      animation-range: contain;
+    /* browsers without scroll timelines show the page static */
+    @supports (animation-timeline: view()) {
+      header > img {
+        animation: headerImgFade 0.1ms linear forwards;
+        animation-timeline: view();
+        animation-range: exit;
+      }
+
+      .header-content {
+        animation: fadeOut 0.1ms linear forwards;
+        animation-timeline: view();
+        animation-range: exit;
+      }
+
+      section > img {
+        scale: 0.8;
+        opacity: 0;
+        animation: fadeIn 0.1ms ease forwards;
+        animation-timeline: view();
+        animation-range: contain;
+      }
     }
 
     section > img.me {
