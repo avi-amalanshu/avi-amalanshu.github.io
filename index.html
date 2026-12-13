@@ -208,8 +208,10 @@
       margin-block-end: 3rem;
     }
 
+    /* at this size the title spans about 89.5vw, inside a 5vw margin per side */
     .header-content > h1 {
-      font-size: 5vw;
+      font-size: 7.4vw;
+      padding-inline: 5vw;
       text-align: center;
       /*text-transform: full-width;*/
       color: white;
@@ -361,6 +363,15 @@
 
     section > ul { /* I pity web developers */
       font-size: 0.875rem;
+    }
+
+    /* hovering one paper dims the others */
+    #work > ul > li {
+      transition: opacity 0.2s;
+    }
+
+    #work > ul:has(li:hover) > li:not(:hover) {
+      opacity: 0.4;
     }
 
     a:link {
