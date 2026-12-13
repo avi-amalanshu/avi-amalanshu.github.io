@@ -78,6 +78,93 @@
       }
     }
 
+    @keyframes here {
+      15%, 85% { color: black; background-color: lightblue; }
+    }
+
+    @keyframes grow {
+      15%, 85% { scale: 1.04; }
+    }
+
+    /* a nav link lights up, and grows slightly, while its section spans
+       mid-screen, fading in and out over the first and last 15% of that span */
+    @supports (timeline-scope: --a) {
+      body {
+        timeline-scope: --about, --work, --play, --contact;
+      }
+
+      #about { view-timeline: --about; }
+      #work { view-timeline: --work; }
+      #play { view-timeline: --play; }
+      #contact { view-timeline: --contact; }
+
+      nav a[href^="#"] {
+        animation: here 0.1ms linear;
+        animation-range: cover 50vh cover calc(100% - 50vh);
+      }
+
+      nav a[href="#about"] { animation-timeline: --about; }
+      nav a[href="#work"] { animation-timeline: --work; }
+      nav a[href="#play"] { animation-timeline: --play; }
+      nav a[href="#contact"] { animation-timeline: --contact; }
+
+      @media (prefers-reduced-motion: no-preference) {
+        nav a[href^="#"] {
+          animation-name: here, grow;
+        }
+      }
+    }
+
+    /* one underline that follows the hovered nav link. each link's hover
+       area stretches over the separators so the pointer never falls between
+       links, and a link keeps the anchor while the underline fades out,
+       unless another link takes it */
+    @supports (anchor-name: --a) {
+      nav a {
+        position: relative;
+        transition: anchor-name 0s 0.2s allow-discrete;
+      }
+
+      nav:has(a:hover) a {
+        transition: none;
+      }
+
+      nav a::before {
+        content: "";
+        position: absolute;
+        inset: 0 -0.3em;
+      }
+
+      nav a:hover {
+        anchor-name: --hovered;
+        text-decoration: none;
+      }
+
+      nav::after {
+        content: "";
+        position: absolute;
+        position-anchor: --hovered;
+        left: anchor(left);
+        right: anchor(right);
+        top: anchor(bottom);
+        height: 1px;
+        background: lightskyblue;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+
+      nav:has(a:hover)::after {
+        opacity: 1;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        nav::after {
+          transition: left 0.2s, right 0.2s, opacity 0.2s;
+        }
+      }
+    }
+
     header {
       /*max-width: 100vw;*/
       width: 100%;
