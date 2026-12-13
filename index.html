@@ -65,7 +65,7 @@
       to { background-size: 100% 100%; }
     }
 
-    /* reading progress along the bottom edge of the nav */
+    /* a bar along the bottom edge of the nav fills as the page scrolls */
     @supports (animation-timeline: scroll()) {
       nav::before {
         content: "";
@@ -87,8 +87,9 @@
       15%, 85% { scale: 1.1; }
     }
 
-    /* a nav link lights up, and grows slightly, while its section spans
-       mid-screen, fading in and out over the first and last 15% of that span */
+    /* a nav link is highlighted and scaled up slightly while its section
+       crosses the middle of the screen. the highlight fades in over the first
+       15% of that scroll range and fades out over the last 15% */
     @supports (timeline-scope: --a) {
       body {
         timeline-scope: --about, --work, --play, --contact;
@@ -116,11 +117,12 @@
       }
     }
 
-    /* one underline that follows the hovered nav link. each link's hover
-       area stretches over the separators so the pointer never falls between
-       links, and a link keeps the anchor while the underline fades out,
-       unless another link takes it. the other links gray out and blur while
-       one is hovered */
+    /* a single underline is positioned under the hovered nav link. each
+       link's ::before extends its hover area over the separators, so moving
+       the pointer between links always hovers one of them. when the pointer
+       leaves the links, the anchor name is removed 0.2s late, so the
+       underline fades out in place. while one link is hovered, the other
+       links are grayed and blurred */
     @supports (anchor-name: --a) {
       nav a {
         position: relative;
@@ -213,7 +215,8 @@
       margin-block-end: 3rem;
     }
 
-    /* at this size the title spans about 89.5vw, inside a 5vw margin per side */
+    /* at 7.4vw the title is about 89.5vw wide, which fits inside the 5vw
+       padding on each side */
     .header-content > h1 {
       font-size: 7.4vw;
       padding-inline: 5vw;
@@ -232,7 +235,8 @@
       60%, 100% { --shine: 130%; }
     }
 
-    /* a light band sweeps across the title, then rests off to the right */
+    /* a light blue band moves across the title during the first 60% of each
+       cycle and stays off to the right for the remaining 40% */
     @supports (background-clip: text) {
       @media (prefers-reduced-motion: no-preference) {
         .header-content > h1 {
@@ -284,7 +288,8 @@
       from { opacity: 0; filter: blur(8px); }
     }
 
-    /* a section reached through a link fades in from black and out of a blur */
+    /* a section reached through a link fades in from transparent and from an
+       8px blur */
     section:target {
       animation: focus 0.4s ease-out;
     }
@@ -293,13 +298,15 @@
       to { filter: grayscale(1); }
     }
 
-    /* each block in a section goes gray as its bottom edge rises
-       from 25% of the screen height to the bottom of the nav at 10%. the
-       headings and images, which have scroll animations of their own, repeat
-       this range in their rules below */
+    /* each direct child of a section turns gray as its bottom edge moves from
+       25% of the screen height up to the bottom of the nav, at 10%.
+       animation-composition: add appends this grayscale to any filter that the
+       hover rules set. the h1 and img rules below set scroll animations of
+       their own, so they repeat this animation, range, and composition */
     @supports (animation-timeline: view()) {
       section > * {
         animation: recede 0.1ms linear both;
+        animation-composition: add;
         animation-timeline: view();
         animation-range: cover calc(100% - 25vh) cover calc(100% - 10vh);
       }
@@ -332,8 +339,8 @@
       margin-right: auto;
     }
 
-    /* browsers without scroll timelines, and visitors who ask for reduced
-       motion, see the page static */
+    /* these animations run only in browsers with scroll timelines, and only
+       for visitors who have not asked for reduced motion */
     @supports (animation-timeline: view()) {
       @media (prefers-reduced-motion: no-preference) {
         header > img {
@@ -352,15 +359,18 @@
           scale: 0.8;
           opacity: 0;
           animation: fadeIn 0.1ms ease forwards, recede 0.1ms linear both;
+          animation-composition: replace, add;
           animation-timeline: view();
           animation-range:
             contain,
             cover calc(100% - 25vh) cover calc(100% - 10vh);
         }
 
-        /* thickens from the bottom edge of the screen to mid-screen */
+        /* the heading weight goes from 200 to 900 as the heading moves from
+           the bottom of the screen to the middle */
         section > h1 {
           animation: thicken 0.1ms linear both, recede 0.1ms linear both;
+          animation-composition: replace, add;
           animation-timeline: view();
           animation-range:
             entry 0% cover 50%,
@@ -390,13 +400,41 @@
       font-size: 0.875rem;
     }
 
-    /* hovering one paper dims the others */
+    /* hovering one paper dims the other papers */
     #work > ul > li {
       transition: opacity 0.2s;
     }
 
     #work > ul:has(li:hover) > li:not(:hover) {
       opacity: 0.4;
+    }
+
+    /* hovering a paragraph adds a glow to it and a faint blur to the other
+       blocks in its section */
+    section > * {
+      transition: filter 0.3s, text-shadow 0.3s;
+    }
+
+    section:has(> p:hover) > :not(:hover) {
+      filter: blur(0.5px);
+    }
+
+    section > p:hover {
+      text-shadow: 0 0 10px rgb(255 255 255 / 0.6);
+    }
+
+    /* hovering a link adds a glow to it and grays and blurs the other links
+       in its section */
+    section a {
+      transition: filter 0.2s, text-shadow 0.2s;
+    }
+
+    section:has(a:hover) a:not(:hover) {
+      filter: grayscale(1) blur(1px);
+    }
+
+    section a:hover {
+      text-shadow: 0 0 6px currentColor;
     }
 
     a:link {
@@ -427,7 +465,9 @@
       display: none;
     }
 
-    /* crossfade on arriving from the static version, which also opts in */
+    /* crossfade when navigating here from home.html. a cross-document
+       transition needs both pages to opt in, and home.html turns off the
+       animation for navigation in the other direction */
     @view-transition {
       navigation: auto;
     }
