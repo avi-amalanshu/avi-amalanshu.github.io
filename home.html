@@ -22,6 +22,18 @@
         pre {
             font-family: 'DOS', monospace;
         }
+        /* this opt-in allows a crossfade when navigating to index.html. the
+           browser draws a cross-document transition in the incoming page, so
+           turning off the animations here makes navigation to this page
+           instant */
+        @view-transition {
+            navigation: auto;
+        }
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+            animation: none;
+        }
     </style>
 </head>
 <body style="background-color: #000000; color: #00BEFF; font-family: 'DOS', Courier, monospace;">
