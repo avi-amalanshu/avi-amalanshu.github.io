@@ -54,6 +54,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: min(0.4em, 1vw);
       position: sticky;
       backdrop-filter: blur(0.0375rem);
       top: 0;
@@ -83,7 +84,7 @@
     }
 
     @keyframes grow {
-      15%, 85% { scale: 1.04; }
+      15%, 85% { scale: 1.1; }
     }
 
     /* a nav link lights up, and grows slightly, while its section spans
@@ -132,7 +133,7 @@
       nav a::before {
         content: "";
         position: absolute;
-        inset: 0 -0.3em;
+        inset: 0 -0.6em;
       }
 
       nav a:hover {
@@ -348,11 +349,11 @@
 <body>
 
 <nav>
-  <a href="#about">about</a> |
-  <a href="#work">work</a> |
-  <a href="#play">play</a> |
-  <a href="#contact">reach me</a> |
-  <a href="https://github.com/avi-amalanshu">github</a> |
+  <a href="#about">about</a> &#183;
+  <a href="#work">work</a> &#183;
+  <a href="#play">play</a> &#183;
+  <a href="#contact">reach me</a> &#183;
+  <a href="https://github.com/avi-amalanshu">github</a> &#183;
   <a href="cv.pdf">cv</a> </nav>
 
 <header>
