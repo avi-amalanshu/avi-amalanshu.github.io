@@ -164,26 +164,29 @@
       margin-right: auto;
     }
 
-    /* browsers without scroll timelines show the page static */
+    /* browsers without scroll timelines, and visitors who ask for reduced
+       motion, see the page static */
     @supports (animation-timeline: view()) {
-      header > img {
-        animation: headerImgFade 0.1ms linear forwards;
-        animation-timeline: view();
-        animation-range: exit;
-      }
+      @media (prefers-reduced-motion: no-preference) {
+        header > img {
+          animation: headerImgFade 0.1ms linear forwards;
+          animation-timeline: view();
+          animation-range: exit;
+        }
 
-      .header-content {
-        animation: fadeOut 0.1ms linear forwards;
-        animation-timeline: view();
-        animation-range: exit;
-      }
+        .header-content {
+          animation: fadeOut 0.1ms linear forwards;
+          animation-timeline: view();
+          animation-range: exit;
+        }
 
-      section > img {
-        scale: 0.8;
-        opacity: 0;
-        animation: fadeIn 0.1ms ease forwards;
-        animation-timeline: view();
-        animation-range: contain;
+        section > img {
+          scale: 0.8;
+          opacity: 0;
+          animation: fadeIn 0.1ms ease forwards;
+          animation-timeline: view();
+          animation-range: contain;
+        }
       }
     }
 
