@@ -119,15 +119,20 @@
     /* one underline that follows the hovered nav link. each link's hover
        area stretches over the separators so the pointer never falls between
        links, and a link keeps the anchor while the underline fades out,
-       unless another link takes it */
+       unless another link takes it. the other links gray out and blur while
+       one is hovered */
     @supports (anchor-name: --a) {
       nav a {
         position: relative;
-        transition: anchor-name 0s 0.2s allow-discrete;
+        transition: anchor-name 0s 0.2s allow-discrete, filter 0.2s;
       }
 
       nav:has(a:hover) a {
-        transition: none;
+        transition: filter 0.2s;
+      }
+
+      nav:has(a:hover) a:not(:hover) {
+        filter: grayscale(1) blur(1px);
       }
 
       nav a::before {
@@ -284,6 +289,22 @@
       animation: focus 0.4s ease-out;
     }
 
+    @keyframes recede {
+      to { filter: grayscale(1) blur(6px); }
+    }
+
+    /* each block in a section goes gray and blurs as its bottom edge rises
+       from 25% of the screen height to the bottom of the nav at 10%. the
+       headings and images, which have scroll animations of their own, repeat
+       this range in their rules below */
+    @supports (animation-timeline: view()) {
+      section > * {
+        animation: recede 0.1ms linear both;
+        animation-timeline: view();
+        animation-range: cover calc(100% - 25vh) cover calc(100% - 10vh);
+      }
+    }
+
     section > .smol {
         font-size: 0.75vw;
         text-align: center;
@@ -330,16 +351,20 @@
         section > img {
           scale: 0.8;
           opacity: 0;
-          animation: fadeIn 0.1ms ease forwards;
+          animation: fadeIn 0.1ms ease forwards, recede 0.1ms linear both;
           animation-timeline: view();
-          animation-range: contain;
+          animation-range:
+            contain,
+            cover calc(100% - 25vh) cover calc(100% - 10vh);
         }
 
         /* thickens from the bottom edge of the screen to mid-screen */
         section > h1 {
-          animation: thicken 0.1ms linear both;
+          animation: thicken 0.1ms linear both, recede 0.1ms linear both;
           animation-timeline: view();
-          animation-range: entry 0% cover 50%;
+          animation-range:
+            entry 0% cover 50%,
+            cover calc(100% - 25vh) cover calc(100% - 10vh);
         }
       }
     }
