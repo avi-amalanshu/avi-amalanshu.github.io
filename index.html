@@ -246,7 +246,16 @@
       align-items: center;
       justify-content: center;
     }
-    
+
+    @keyframes focus {
+      from { opacity: 0; filter: blur(8px); }
+    }
+
+    /* a section reached through a link fades in from black and out of a blur */
+    section:target {
+      animation: focus 0.4s ease-out;
+    }
+
     section > .smol {
         font-size: 0.75vw;
         text-align: center;
@@ -341,6 +350,11 @@
 
     span.email b {
       display: none;
+    }
+
+    /* crossfade on arriving from the static version, which also opts in */
+    @view-transition {
+      navigation: auto;
     }
 
   </style>
