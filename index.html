@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geologica&family=Noto+Sans+Mono:wght@200&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geologica&family=Noto+Sans+Mono:wght@200;700&display=swap');
     /*@import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');*/
     @import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
     html * {
@@ -273,6 +273,20 @@
       }
     }
 
+    /* the pronunciation of the name sits close under the title. it is bold,
+       and smaller and dimmer than the lines that follow it */
+    .header-content > h1:has(+ .say) {
+      margin-block-end: 0;
+    }
+
+    .header-content > .say {
+      font-size: max(0.9vw, 0.9vh);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgb(255 255 255 / 0.55);
+      margin-block: 0 4vw;
+    }
+
     section {
       block-size: 100%;
       width: 67%;
@@ -489,6 +503,7 @@
   <img src="assets/images/decoration/kgproof.png" alt=""/>
   <div class="header-content">
     <h1>the avi amalanshu lair</h1>
+    <p class="say">uh-vee uh-mul-AWN-shoe &#183; /əviː əməˈlɑːnʃuː/</p>
     <p>welcome. i'm a masters student in machine learning at Carnegie Mellon.</p>
     <p>i like computing. i really like computing that approximates the complex real-world. <a href="cv.pdf" style="font-family: 'Noto Sans Mono', monospace">here is my curriculum vitae.</a></p>
     <p>let's get to know each other. please scroll down, or use the navbar above.</p>
