@@ -272,6 +272,10 @@
       to { scale: 1; opacity: 1; }
     }
 
+    @keyframes thicken {
+      from { font-weight: 200; }
+    }
+
     section > img {
       display: block;
       max-width: 36vw;
@@ -303,6 +307,13 @@
           animation-timeline: view();
           animation-range: contain;
         }
+
+        /* thickens from the bottom edge of the screen to mid-screen */
+        section > h1 {
+          animation: thicken 0.1ms linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 50%;
+        }
       }
     }
 
@@ -314,6 +325,8 @@
     }
 
     section > h1 {
+      font-family: "Source Sans 3", sans-serif;
+      font-weight: 900;
       font-size: 1.75rem;
     }
 
