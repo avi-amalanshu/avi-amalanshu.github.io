@@ -215,6 +215,31 @@
       color: white;
     }
 
+    @property --shine {
+      syntax: "<percentage>";
+      inherits: false;
+      initial-value: -30%;
+    }
+
+    @keyframes shine {
+      60%, 100% { --shine: 130%; }
+    }
+
+    /* a light band sweeps across the title, then rests off to the right */
+    @supports (background-clip: text) {
+      @media (prefers-reduced-motion: no-preference) {
+        .header-content > h1 {
+          background: linear-gradient(100deg,
+            white calc(var(--shine) - 15%),
+            lightblue var(--shine),
+            white calc(var(--shine) + 15%));
+          background-clip: text;
+          color: transparent;
+          animation: shine 6s ease-in-out infinite;
+        }
+      }
+    }
+
     .header-content > p {
       font-family: "Noto Sans Mono", monospace;
       font-weight: 200;
