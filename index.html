@@ -60,6 +60,24 @@
       z-index: 1000;
     }
 
+    @keyframes progress {
+      to { background-size: 100% 100%; }
+    }
+
+    /* reading progress along the bottom edge of the nav */
+    @supports (animation-timeline: scroll()) {
+      nav::before {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 2px;
+        background: linear-gradient(lightblue, lightblue) left / 0% 100% no-repeat;
+        pointer-events: none;
+        animation: progress 0.1ms linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+
     header {
       /*max-width: 100vw;*/
       width: 100%;
