@@ -213,13 +213,17 @@
       overflow-x: clip;
       padding-block: 7rem;
       margin-block-end: 3rem;
+      container-type: inline-size;
     }
 
-    /* at 7.4vw the title is about 89.5vw wide, which fits inside the 5vw
-       padding on each side */
+    /* cqi units are a percentage of the width of .header-content, which
+       excludes the scrollbar, unlike vw. at 7.4cqi the title is about 89.5cqi
+       wide, which fits inside the 5cqi padding on each side. nowrap keeps the
+       title on one line if a browser renders it slightly wider */
     .header-content > h1 {
-      font-size: 7.4vw;
-      padding-inline: 5vw;
+      font-size: 7.4cqi;
+      padding-inline: 5cqi;
+      white-space: nowrap;
       text-align: center;
       /*text-transform: full-width;*/
       color: white;
