@@ -617,6 +617,63 @@
       }
     }
 
+    /* some project cards carry a tip with their venues and keywords. it
+       shows while no project is open: on hover where the device can hover,
+       after a tap on the card where it cannot, and while the card's title
+       link has keyboard focus. the stage is its containing block, so the
+       card's clip does not cut it off and it can overlap the cards below */
+    .stage .tip {
+      display: none;
+      position: absolute;
+      z-index: 1;
+      width: 100cqw;
+      margin: 0;
+      translate: 0 -0.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgb(255 255 255 / 0.2);
+      background: black;
+      color: rgb(255 255 255 / 0.75);
+      font-size: 0.8rem;
+    }
+
+    @container (width >= 36rem) {
+      .stage .tip {
+        width: calc((100cqw - 2rem) / 3);
+      }
+    }
+
+    .stage:not(:has(.card :target)) .body:has(h3 a:focus-visible) + .tip {
+      display: block;
+    }
+
+    @media (hover: hover) {
+      .stage .tip {
+        pointer-events: none;
+      }
+
+      .stage:not(:has(.card :target)) .project:hover .tip {
+        display: block;
+      }
+    }
+
+    @media (hover: none) {
+      .stage:not(:has(.card :target)) .body:focus + .tip {
+        display: block;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .stage .tip {
+        transition: opacity 0.2s;
+      }
+
+      @starting-style {
+        .stage .tip {
+          opacity: 0;
+        }
+      }
+    }
+
     /* hovering a paragraph adds a glow to it and a faint blur to the other
        blocks in its section */
     section > * {
@@ -772,6 +829,8 @@
 <!--</section>-->
 <section id="work">
   <h1>Work</h1>
+  <p><a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">google scholar</a></p>
+  <p>click/tap heading to elaborate, hover/tap card for metadata</p>
   <div class="stage">
     <span class="marker" id="work-projects"></span>
 
@@ -780,7 +839,7 @@
       <article class="card project fold">
         <div>
           <span class="marker" id="work-dpe"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-dpe">Deep Preemptive Exploration</a></h3>
             <p class="teaser">Exploration driven exploitation.</p>
@@ -839,12 +898,13 @@
               </div>
             </div>
           </div>
+          <p class="tip">AISTATS 27 (submitted), AISTATS 27 (submitted), 3x preprints.<br>Bayesian experimental design, decision theory, adaptive inference, variational inference, density ratio estimation</p>
         </div>
       </article>
       <article class="card project fold">
         <div>
           <span class="marker" id="work-contextures"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-contextures">Contextures</a></h3>
             <p class="teaser">Combining representations of several context variables.</p>
@@ -854,12 +914,13 @@
               <p>Manuscript under preparation. (2026)</p>
             </div>
           </div>
+          <p class="tip">spectral representation learning, self-supervised learning</p>
         </div>
       </article>
       <article class="card project fold">
         <div>
           <span class="marker" id="work-amelia"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-amelia">Amelia</a></h3>
             <p class="teaser">Fast algorithms and anomaly detection for airport surface ops.</p>
@@ -869,6 +930,7 @@
               <p>Summer Research, Robotics Institute, CMU</p>
             </div>
           </div>
+          <p class="tip">randomized algorithms, map matching, inductive logic programming, LLM harnesses</p>
         </div>
       </article>
     </div>
@@ -876,7 +938,7 @@
       <article class="card project solo fold">
         <div>
           <span class="marker" id="work-entity-augmentation"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-entity-augmentation">Entity Augmentation</a></h3>
             <p class="teaser">Vertical federated learning without entity alignment across organizations' columns.</p>
@@ -893,12 +955,13 @@
               </div>
             </div>
           </div>
+          <p class="tip">preprint, IJCAI W24 (archival), ICDCS W24<br>vertical federated learning, multiparty communication, data augmentation.</p>
         </div>
       </article>
       <article class="card project solo fold">
         <div>
           <span class="marker" id="work-dvfl"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-dvfl">Decoupled VFL</a></h3>
             <p class="teaser">Local representations for fault-tolerant and private VFL.</p>
@@ -915,12 +978,13 @@
               </div>
             </div>
           </div>
+          <p class="tip">preprint, NeurIPS W24<br>vertical federated learning, self-supervised learning, fault-tolerant distributed optimization</p>
         </div>
       </article>
       <article class="card project fold">
         <div>
           <span class="marker" id="work-internet-learning"></span>
-          <div class="body">
+          <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-internet-learning">Internet Learning</a></h3>
             <p class="teaser">Decentralized local representation learning across edge devices.</p>
@@ -931,6 +995,7 @@
               <p>LLW @ ICML 2023</p>
             </div>
           </div>
+          <p class="tip">ICML W23<br>self-supervised learning, fault-tolerant distributed optimization</p>
         </div>
       </article>
     </div>
@@ -1004,21 +1069,6 @@
       </article>
     </div>
   </div>
-  <h2>Old papers</h2>
-  <p>
-   Interested in my earlier
-    work (mostly on MLSys and robot perception)? Consult my
-    <a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">Google Scholar profile</a>.
-  </p>
-  <p>
-    A list of recent projects <a href="home.html#projects">here</a>.
-  </p>
-  <p>
-    For samples of my code, check out my
-    <a href="https://github.com/avi-amalanshu">GitHub profile</a>. Sadly most of it is in Python, but I can spin up a 
-    mean C++ or Haskell codebase too. I have recently adopted AI-assisted programming, and consider myself to be 
-    proficient at that too. I wager >75% of my commits since February 2026 have used some AI.
-  </p>
   <p class="smol">
     <a href="#about">back (about)</a> &#183;
     <a href="https://scholar.google.com/citations?user=uxaD7gUAAAAJ&hl=en">google scholar</a> &#183;
