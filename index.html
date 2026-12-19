@@ -1003,6 +1003,24 @@
     <div class="row">
       <article class="card project fold">
         <div>
+          <span class="marker" id="work-action-chunking"></span>
+          <div class="body" tabindex="-1">
+            <a class="back" href="#work-projects">back (all projects)</a>
+            <h3><a href="#work-action-chunking">Action Chunking for PDE Surrogates</a></h3>
+            <p class="teaser">Predicting several frames per call to cut autoregressive rollout error.</p>
+            <div class="more">
+              <p>Neural PDE surrogates are usually rolled out one frame per call, so their per-call errors compound over a long rollout.</p>
+              <p>Predicting <i>c</i> frames per call cuts rollout error whenever the per-call error grows less than <i>c</i>-fold.</p>
+              <p>Also some less compelling results on Feynman&ndash;Kac correctors for test-time physics tilting.</p>
+              <p>10-749: AI for Scientific Computing course project (2026).</p>
+              <p><a href="https://avi-amalanshu.github.io/10749">project page</a></p>
+            </div>
+          </div>
+          <p class="tip"><b>CMU MSML</b><br><i>10-749: AI for Scientific Computing, Fall '26</i><br>neural operators, PDE surrogates, action chunking, state-space memory, test-time guidance, FKCs</p>
+        </div>
+      </article>
+      <article class="card project fold">
+        <div>
           <span class="marker" id="work-conformal"></span>
           <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
@@ -1013,10 +1031,10 @@
               <p>If you know a priori the modalities of perturbations you wish to be robust to, plain exchangeability is actually easier to enforce than you might realize. We show this for visual tasks on CNNs, and use that principle to encourage conformal calibration during train and test time.</p>
               <p>We further show the saliency of the features exposed by our train-time calibration by using it as a self-supervised pre-training signal.</p>
               <p>10-707: Advanced Deep Learning (S26) course project. Extended manuscript under prep.</p>
-              <p><a href="https://github.com/avi-amalanshu/conformalized-robustness">code</a></p>
+              <p><a href="https://avi-amalanshu.github.io/10707">project page</a> &#183; <a href="https://github.com/avi-amalanshu/conformalized-robustness">code</a></p>
             </div>
           </div>
-          <p class="tip"><b>CMU MSML</b><br><i>10-749: Advanced Deep Learning</i><br>conformal prediction, data augmentation, convolutional neural networks, computer vision</p>
+          <p class="tip"><b>CMU MSML</b><br><i>10-707: Advanced Deep Learning, Spring '26</i><br>conformal prediction, data augmentation, convolutional neural networks, computer vision</p>
         </div>
       </article>
     </div>
