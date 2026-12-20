@@ -547,13 +547,13 @@
        opening an output folds the other outputs and the project summary */
     .stage:has(.card :target) .head,
     .stage:has(.card :target) .project:not(:has(:target)),
-    .outputs:has(:target) > .paper:not(:has(:target)),
+    .project:has(.paper :target) .paper:not(:has(:target)),
     .project:has(.paper :target) .summary {
       grid-template-rows: 0fr;
     }
 
     .stage:has(.card :target) .project:not(:has(:target)),
-    .outputs:has(:target) > .paper:not(:has(:target)) {
+    .project:has(.paper :target) .paper:not(:has(:target)) {
       visibility: hidden;
       opacity: 0;
     }
@@ -566,7 +566,7 @@
       }
 
       .stage:has(.card :target) .project:not(:has(:target)),
-      .outputs:has(:target) > .paper:not(:has(:target)) {
+      .project:has(.paper :target) .paper:not(:has(:target)) {
         flex-basis: 0;
       }
 
@@ -584,7 +584,7 @@
        card stays hovered */
     @media (hover: hover) {
       .stage:has(.project:hover) .project:not(:hover),
-      .outputs:has(> .paper:hover) > .paper:not(:hover) {
+      .project:has(.paper:hover) .paper:not(:hover) {
         filter: grayscale(1) blur(1px);
         transition: filter 0.2s;
       }
@@ -601,7 +601,7 @@
       }
 
       .stage:has(.project:hover) .project:not(:hover),
-      .outputs:has(> .paper:hover) > .paper:not(:hover) {
+      .project:has(.paper:hover) .paper:not(:hover) {
         transition: flex-basis 0.5s, grid-template-rows 0.5s,
           visibility 0.5s, opacity 0.25s, filter 0.2s;
       }
@@ -841,12 +841,14 @@
           <div class="body" tabindex="-1">
             <a class="back" href="#work-projects">back (all projects)</a>
             <h3><a href="#work-dpe">Deep Preemptive Exploration</a></h3>
-            <p class="teaser">Exploration driven exploitation.</p>
+            <p class="teaser">Experimental design for decisions that haven't been made yet.</p>
             <div class="more">
               <div class="fold summary"><div>
-                <p>We pose exploration and exploitation in stochastic, controllable settings as a problem of experimental design.</p>
-                <p>One problem, though-- the experimental design toolkit demands you compute and marginalize log likelihoods under your model. And your model is a neural network if your setting is complicated enough.</p>
-                <p>This obstacle is more pervasive than you might realize. It is a generic form of 'expected log density ratio' (ELDR) estimation. We analytically characterize this problem at large and suggest some novel algorithms. In the other direction, we consider what happens when we do have black-box ELDR or LDR estimation-- how do we optimize our policy without succumbing to LDR_hat != LDR bias?</p>
+                <p>We cast exploration upstream of policy learning as experimental design.
+                  <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters.
+                  <br>What if we chose experiments by how informative they are about decisions that others will make later?</p>
+                <p>One problem, though: the experimental design toolkit requires you to compute and marginalize log likelihoods under your model, and your model is a neural network if your setting is complicated enough-- too many parameters and no likelihoods.</p>
+                <p>This obstacle is an instance of 'expected log density ratio' (ELDR) estimation, which also appears in e.g. reinforcement learning, hypothesis testing, simulation-based inference. We prove limits on any estimator's confidence intervals and use them to design new estimators. Can we get around those limits in the first place?</p>
               </div></div>
               <div class="row outputs">
                 <article class="card paper fold">
@@ -885,11 +887,39 @@
                     <div class="body">
                       <a class="back" href="#work-dpe">back (project)</a>
                       <h4><a href="#work-dpe-opsuite">OperationsSuite: A Decision-Centric Simulator Suite</a></h4>
-                      <p class="status">Submitted</p>
+                      <p class="status">Working paper</p>
                       <div class="details">
                         <p class="authors">Chandler Squires, Avi Amalanshu, Allan Pais, Qizhe Gao, Leo Li, Pradeep Ravikumar</p>
                         <p>Many machine-learning and operations-research methods are meant to choose decisions, yet they are usually tested on predictive benchmarks or one-off simulators. OperationsSuite is a suite of decision-centric simulators for machine learning, operations research, and experimental design. Each simulator follows one interface: a scenario fixes what the decision-maker can't control, a decision fixes what they can, and the simulator returns the outputs the decision-maker cares about. Each simulator also has a scenario generator, so a method can be tested across many scenarios. The accompanying Python package separates environments, prescriptive composition, and evaluation, and comes with notebooks that sweep decision and scenario parameters to show that each simulator behaves as domain experts would expect.</p>
-                        <p>coming soon</p>
+                        <p>(working paper confidential, available upon request)</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="row outputs">
+                <article class="card paper fold">
+                  <div>
+                    <span class="marker" id="work-dpe-es"></span>
+                    <div class="body">
+                      <a class="back" href="#work-dpe">back (project)</a>
+                      <h4><a href="#work-dpe-es">Bayesian Exploration in Evolutionary Strategies</a></h4>
+                      <p class="status">Working paper</p>
+                      <div class="details">
+                        <p>(abstract and working paper confidential, available upon request)</p>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+                <article class="card paper fold">
+                  <div>
+                    <span class="marker" id="work-dpe-bhfn"></span>
+                    <div class="body">
+                      <a class="back" href="#work-dpe">back (project)</a>
+                      <h4><a href="#work-dpe-bhfn">Bayesian Hyper Flow Networks</a></h4>
+                      <p class="status">Working paper</p>
+                      <div class="details">
+                        <p>(abstract and working paper confidential, available upon request)</p>
                       </div>
                     </div>
                   </div>

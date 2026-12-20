@@ -54,21 +54,32 @@
         </tr>
         <tr>
             <td width="30%" valign="top" rowspan="5">
-                <img src="assets/images/decoration/cooler_image.png" alt="Avatar" width="200" height="200">
+                <img src="assets/images/decoration/cooler_image.png" alt="Avatar" width="536" height="536"
+                     style="width: 100%; max-width: 536px; height: auto;">
             </td>
             <td valign="top">
                 <p>
 					Greetings, traveler of the digital realms. I am Avi Amalanshu of CMU (MSML), where I work with
-                    Prof. Pradeep Ravikumar. Former dual-degree (5-year B.Tech + M.Tech) at ECE, IIT KGP. 
-                    My vision is that one day you and I can train and infer from reasonable AI agents aligned to our own values without bearing the cost to
-                    throw half the internet on a bazillion GPUs for a whole year.
+                    Prof. Pradeep Ravikumar. Former dual-degree (5-year B.Tech + M.Tech) at ECE, IIT KGP.
                 </p>
                 <p>
-                    Towards that, I'm exploring the theory of <b>representation learning</b>. My broad
-                    hypothesis is that domain expertise should inform structural priors, not knowledge priors; given
-                    that, we might aim to uncover latent aleatoric structure. Finetuning to learn epistemic behavior
-                    within that framework is, then, akin to theories behind generalizable and efficient human learning 
-                    from the linguists' universal grammar school of thought.
+                    I do research in <b>representation learning</b>. These days, we're expected to throw half the internet
+                     at half the world's compute. The result looks realistic on the surface, but there's a difference between
+                     realistic and meaningfully correct. So we finetune to encourage our model to select the 'most correct' of
+                     a number of realistic options. But in blind pursuit of 'more correctness', our model might do things
+                     we don't want it to, so we apply another layer of patchwork for safety and alignment. 
+                <p>
+                <p>
+                    I think-- nay, I know-- there are better ways to evaluate and learn representations. See our own brains:
+                    toddlers acquire thousands of words they've heard only a handful of times. We can spontaneously detect and correct
+                    mistakes in our analysis. We learn on the fly, and we don't need someone else to enumerate every possible useful 
+                    task on earth (and define a reward function) to develop a general problem solving ability and sense of morality. And all this on a far stricter
+                    energy and memory budget.
+                </p>
+                <p>
+                    Well, that's just my 2c. Feel free to stay a while and look around. Sorry about the mess, these are all bits and
+                    pieces from places I've been searching for these 'better ways'. Lately, I've been excited about <b>compositional generalization</b> and 
+                    <b>decision-centric exploration/exploitation</b>.
                 </p>
                 <p>
                     My sweet spot is the boundary between state-of-the-art and esoteric. I like to call it <b>avant-garde</b>.
@@ -88,31 +99,40 @@
 
     <ul>
         <li><b>Q.</b> What are your research interests?</li>
-        <li><b>A.</b> My current research focuses on <b>representation learning</b> with an overarching goal: discover learning paradigms that are democratic and usable.
+        <li><b>A.</b> I work on <b>representation learning</b> with an overarching goal: discover learning paradigms that are democratic and usable.
         <ul>
-            <li> Primarily, my research efforts fall within the purview of...
+            <li> Currently, my focus is on formulating learning problems, objectives and architectures that enforce
                 <ul>
-                    <li><b>Variational Inference</b>, especially without relying on tractable atoms e.g. Gaussian latents.</li>
-                    <li><b>Nonparametric and Semiparametric Inference</b>, particularly automated debiasing and conformal prediction.</li>
+                    <li><b>Compositional structure</b>, and</li>
+                    <li>consideration of the <b>value/utility of downstream decisions</b> at all levels of abstraction.</li>
                 </ul>
             </li>
-            <li>The synthesis is at <b>Neuro-Causal Learning</b>: towards functionals of structural parameters, <a href="https://openreview.net/pdf?id=4GZwFPzLgW">contexture</a>, instrumental variables etc. using neural networks. With as few assumptions as possible, how might we circumvent computational intractability by variational objectives and biased nested estimation by calibration and orthogonalization?</li>
-            <li> Problems I'm working on right now fall within frameworks such as...
+            <li>One major obstacle is that the most expressive neural networks only allow you to sample outputs and not evaluate probabilities. Even if they do, 
+                their reported logits are noticeably subject to floating point error, and their parameters are very high-dimensional.
+                Altogether, it's difficult to apply the traditional statistical toolkit to analyze NNs in terms of the desiderata above. So,
+                I'm interested in adapting approaches developed in
                 <ul>
-                    <li><b>Experimental Design</b> in high dimensions and without meaningful priors.</li>
-                    <li><b>Score-based Models</b>, particularly those accounting for the entire transport equation e.g. flow maps.</li>
-                    <li><b>Tabular Machine Learning</b> with contextual data.</li>
+                    <li><b>(Adaptive)</b> <b>semiparametric</b> and <b>nonparametric inference</b> (especially autoDML); <b>variational inference</b>, and</li>
+                    <li>Assumption-lean <b>latent-space</b> and <b>distribution-free modeling</b> (especially IRT).</li>
                 </ul>
             </li>
-            <li> Application areas and benchmark tasks that excite me come from (typically multi-agent settings in)...
+            <li> Buzzwords that have my attention right now include
                 <ul>
-                    <li><b>Robotics</b>, especially vision and coarse-grained planning.</li>
-                    <li><b>Operations Research</b>, also with an emphasis on planning.</li>
-                    <li><b>Computer Systems</b>, particularly aspects related to performance analysis and security.</li>
+                    <li><b>(Bayesian Optimal) Experimental Design</b> as a framework for <b>evals</b>, <b>data</b>, and <b>model selection</b> and <b>evolution strategies</b>.</li>
+                    <li><b>Flow matching</b>, <b>flow maps</b>, efficiently computing and controlling their likelihoods; also recently intrigued by <b>discrete diffusion</b>.</li>
+                    <li><b>World models</b> and where to find them. (Also, more loosely, <b>looped models</b>, and a more principled way of looking at these things, <b>causal abstraction</b>).</li>
+                </ul>
+            </li>
+            <li> Applications in the back of my mind include
+                <ul>
+                    <li><b>Operations research</b>, <b>econometrics</b> and <b>policy</b>,</li>
+                    <li><b>Scientific discovery</b> and <b>deep learning</b> as an <b>empirical science</b>.</li>
                 </ul>
             </li>
         </ul>
         </li>
+        <li><b>Q.</b> Whew, that's a lot of jargon. Are you really such a prolific multi hyphenate or do you just have a tiny attention span?</li>
+        <li><b>A.</b> I hope there's a little bit of both.</li>
         <li><b>Q.</b> How do I contact you?</li>
         <li>
             <b>A.</b> See <a href="index.html#contact">here</a>.
@@ -162,23 +182,23 @@
             <td valign="top">
                 <h3>Deep Preemptive Exploration</h3>
                 <p>
-                    We pose exploration and exploitation in stochastic, controllable settings as a problem
-                    of experimental design. 
+                    We cast exploration upstream of policy learning as experimental design. 
+                    <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters. 
+                    <br>What if we chose experiments by how informative they are about decisions that others will make later?
                     <br>
                     <br>
-                    One problem, though-- the experimental design toolkit demands you compute and marginalize log likelihoods under
-                    your model. And your model is a neural network if your setting is complicated enough.
+                    One problem, though: the experimental design toolkit requires you to compute and marginalize log
+                    likelihoods under your model, and your model is a neural network if your setting is complicated enough--
+                    too many parameters and no likelihoods.
                     <br>
                     <br>
-                    This obstacle is more pervasive than you might realize. It is a generic form of 'expected log density ratio'
-                     (ELDR) estimation. We analytically characterize this problem at large and suggest some novel algorithms. 
-                     In the other direction, we consider what happens when we do have black-box ELDR or LDR estimation-- 
-                     how do we optimize our policy without succumbing to LDR_hat != LDR bias?
+                    This obstacle is an instance of 'expected log density ratio' (ELDR) estimation, which also 
+                    appears in e.g. reinforcement learning, hypothesis testing, simulation-based inference. 
+                    We prove limits on any estimator's confidence intervals and use them to design new estimators.
+                    Can we get around those limits in the first place?
                     <ul>
-                        <li>Under submission (NeurIPS 2026)</li>
-                        <li>Under submission (NeurIPS 2026 Evaluation & Benchmarks Track)</li>
-                        <li>Under preparation (2026)</li>
-                        <li>Possible spin-off under preparation (2026-27)</li>
+                        <li>2x Under submission (AISTATS 2027)</li>
+                        <li>3x Under preparation (TMLR, ICML 2027, unknown)</li>
                     </ul>
                 </p>
             </td>
