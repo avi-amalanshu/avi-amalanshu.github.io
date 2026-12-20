@@ -183,13 +183,13 @@
                 <h3>Deep Preemptive Exploration</h3>
                 <p>
                     We cast exploration upstream of policy learning as experimental design. 
-                    <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters. 
-                    <br>What if we chose experiments by how informative they are about decisions that others will make later?
+                    <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters.
+                    What if we chose experiments by how informative they are about decisions that others will make later?
                     <br>
                     <br>
                     One problem, though: the experimental design toolkit requires you to compute and marginalize log
-                    likelihoods under your model, and your model is a neural network if your setting is complicated enough--
-                    too many parameters and no likelihoods.
+                    likelihoods under your model. You might want an expressive neural model if your setting is
+                    complicated enough, but that has too many parameters and no explicit likelihoods.
                     <br>
                     <br>
                     This obstacle is an instance of 'expected log density ratio' (ELDR) estimation, which also 
@@ -416,7 +416,8 @@
                     predict.
                     <br>
                     <br>
-                    Or, you could just use Entity Augmentation.
+                    At least during training, this is not necessary; we use arbitrary entities and mix their labels,
+                    an approach we call Entity Augmentation.
                     <br>
                     GLOW @ IJCAI 2024 (Archival) and HoTDiML @ ICDCS 2025
                 </p>
@@ -437,16 +438,14 @@
             <td valign="top">
                 <h3>Decoupled Vertical Federated Learning</h3>
                 <p>
-                    Vertical Federated Learning is not easy.
+                    When conducting vertical federated learning, it takes one failed connection or participant to cause
+                    catastrophic failure. Also, if one of your participants is curious, they can learn a lot about others'
+                    data from gradients the aggregator sends them. This is to say nothing of the extra scaffolding, e.g.
+                    entity alignment (and its consequent limitations on sample size). These considerations are already
+                    discouraging in cross-silo settings, let alone scaled up cross-device.
                     <br>
                     <br>
-                    All it takes is one connection or participant to fail and the whole thing crashes. Also, if one of
-                    your participants is curious, they can learn a lot about others' data from gradients the aggregator
-                    sends them. And of course there's the whole bore of entity alignment (and therefore limitations on
-                    sample size). It's hard enough cross-silo. Much less scaled up cross-device.
-                    <br>
-                    <br>
-                    Decoupled Vertical Federated Learning is immune to these.
+                    Decoupled Vertical Federated Learning is a manner of conducting VFL that is immune to all those issues.
                     <br>
                     arXiv (short version in SSL @ NIPS 2024)
                 </p>
@@ -468,12 +467,12 @@
             <td valign="top">
                 <h3>Internet Learning</h3>
                 <p>
-                    We're wasting the Internet by merely passing data around. Why don't we compute, too?
+                    We aim to build a model of distributed neural computation a la the internet, with split weights and
+                    local features.
                     <br>
                     <br>
                     Internet Learning is a paradigm for learning over decentralized networks. Our baseline proposal is
-                    a collaborative backpropagation over the whole network. But you are encouraged to propose something
-                    better.
+                    a collaborative backpropagation over the whole network.
                     <br>
                     Learning on dynamic networks with unreliable and unavailable edge computation is not trivial. This work is
                     a first step towards fixing that.

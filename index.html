@@ -845,9 +845,8 @@
             <div class="more">
               <div class="fold summary"><div>
                 <p>We cast exploration upstream of policy learning as experimental design.
-                  <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters.
-                  <br>What if we chose experiments by how informative they are about decisions that others will make later?</p>
-                <p>One problem, though: the experimental design toolkit requires you to compute and marginalize log likelihoods under your model, and your model is a neural network if your setting is complicated enough-- too many parameters and no likelihoods.</p>
+                  <br>Usually, experiments are chosen to reduce uncertainty in predictions or model parameters. What if we chose experiments by how informative they are about decisions that others will make later?</p>
+                <p>One problem, though: the experimental design toolkit requires you to compute and marginalize log likelihoods under your model. You might want an expressive neural model if your setting is complicated enough, but that has too many parameters and no explicit likelihoods.</p>
                 <p>This obstacle is an instance of 'expected log density ratio' (ELDR) estimation, which also appears in e.g. reinforcement learning, hypothesis testing, simulation-based inference. We prove limits on any estimator's confidence intervals and use them to design new estimators. Can we get around those limits in the first place?</p>
               </div></div>
               <div class="row outputs">
@@ -974,7 +973,7 @@
             <div class="more">
               <p>Imagine a database whose columns belong to different organizations. How do you learn something meaningful in this system? Sure, you could collect all the features at a central location and use standard machine learning. But what if they don't share?</p>
               <p>Vertical Federated Learning is intricately coordinated. You need to figure out rows everyone knows some features for (without leaking the keys). Then, on every training iteration you need to arrange matters so that everyone is passing their features pertaining to the same key, so that the aggregator knows what to predict.</p>
-              <p>Or, you could just use Entity Augmentation.</p>
+              <p>At least during training, this is not necessary; we use arbitrary entities and mix their labels, an approach we call Entity Augmentation.</p>
               <div class="details">
                 <h4>Entity Augmentation for Efficient Classification of Vertically Partitioned Data with Limited Overlap</h4>
                 <p class="status">GLOW @ IJCAI 2024 (archival) and HoTDiML @ ICDCS 2025</p>
@@ -995,9 +994,8 @@
             <h3><a href="#work-dvfl">Decoupled VFL</a></h3>
             <p class="teaser">Asynchronously learning siloed representations for fault-tolerant and private VFL.</p>
             <div class="more">
-              <p>Vertical Federated Learning is not easy.</p>
-              <p>All it takes is one connection or participant to fail and the whole thing crashes. Also, if one of your participants is curious, they can learn a lot about others' data from gradients the aggregator sends them. And of course there's the whole bore of entity alignment (and therefore limitations on sample size). It's hard enough cross-silo. Much less scaled up cross-device.</p>
-              <p>Decoupled Vertical Federated Learning is immune to these.</p>
+              <p>When conducting vertical federated learning, it takes one failed connection or participant to cause catastrophic failure. Also, if one of your participants is curious, they can learn a lot about others' data from gradients the aggregator sends them. This is to say nothing of the extra scaffolding, e.g. entity alignment (and its consequent limitations on sample size). These considerations are already discouraging in cross-silo settings, let alone scaled up cross-device.</p>
+              <p>Decoupled Vertical Federated Learning is a manner of conducting VFL that is immune to all those issues.</p>
               <div class="details">
                 <h4>Decoupled Vertical Federated Learning for Practical Training on Vertically Partitioned Data</h4>
                 <p class="status">arXiv (short version in SSL @ NeurIPS 2024)</p>
@@ -1018,8 +1016,8 @@
             <h3><a href="#work-internet-learning">Internet Learning</a></h3>
             <p class="teaser">Learning local representations across a decentralized network edge devices.</p>
             <div class="more">
-              <p>We're wasting the Internet by merely passing data around. Why don't we compute, too?</p>
-              <p>Internet Learning is a paradigm for learning over decentralized networks. Our baseline proposal is a collaborative backpropagation over the whole network. But you are encouraged to propose something better.</p>
+              <p>We aim to build a model of distributed neural computation a la the internet, with split weights and local features.</p>
+              <p>Internet Learning is a paradigm for learning over decentralized networks. Our baseline proposal is a collaborative backpropagation over the whole network.</p>
               <p>Learning on dynamic networks with unreliable and unavailable edge computation is not trivial. This work is a first step towards fixing that.</p>
               <p>LLW @ ICML 2023</p>
             </div>
